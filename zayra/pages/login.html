@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  
+</head>
+<body>
+   
+    <p id="message" style="color: red;"></p>
+
+
+
+    <div class="flex flex-col md:flex-row justify-center items-center min-h-screen">
+        <div class="w-full md:w-1/2 p-8">
+         <h1 class="text-2xl font-bold mb-2">
+          Sign In
+         </h1>
+         <p class="mb-6">
+          Please sign in to your Zayra Account.
+         </p>
+         <form id="loginForm">
+          <div class="mb-4">
+           <label class="block text-sm font-medium" for="email">
+            E-Mail Address*
+           </label>
+           <input class="w-full border-b border-black focus:outline-none focus:border-blue-500" id="email" type="email" placeholder="Enter Your Email Id" required/>
+           
+          </div>
+          <div class="mb-4">
+           <label class="block text-sm font-medium" for="password">
+            Password*
+           </label>
+           <input class="w-full border-b border-black focus:outline-none focus:border-blue-500" id="password" type="password" placeholder="Enter Password" required/>
+           <button type="button" id="togglePassword" style="position: absolute; left: 45%;">🙈</button>
+          </div>
+          <div class="mb-4 flex items-center">
+           
+           <label class="text-sm" for="terms">
+            By proceeding, I agree to the <a href="#" class="text-blue-500">Terms of Services</a> &amp; <a href="#" class="text-blue-500">Privacy policy.</a>
+           </label>
+          </div>
+         
+          <div class="flex justify-between items-center mb-4">
+            
+           <a class="text-sm text-blue-500" href="/pages/forgot_password.html">
+            Forgot Your Password?
+           </a>
+          </div>
+          <button class="w-full bg-black text-white py-2" type="submit">
+           Sign In
+          </button>
+         </form>
+        </div>
+        <div class="hidden md:block border-r border-gray-300 h-full">
+        </div>
+        <div class="w-full md:w-1/2 p-8">
+         <h1 class="text-2xl font-bold mb-2">
+          Create an Account
+         </h1>
+         <p class="mb-6">
+          Save time during checkout, view your shopping bag and saved items from any device and access your order history.
+         </p>
+         <button class="w-full bg-black text-white py-2" onclick="openRegisterPage()">
+                           Register
+           
+          
+         </button>
+        </div>
+       </div>
+
+
+<script>
+   document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const messageElement = document.getElementById("message");
+
+    const requestData = { email, password };
+
+    try {
+        console.log("Attempting to fetch...");
+        const response = await fetch("http://192.168.1.39:9191/api/v1/customer/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestData)
+        });
+
+        console.log(response);
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error! Status: ${response.status}`);
+        }
+
+        const responseData = await response.json();
+        console.log("Response Data:", responseData);
+
+        // Validate login success by checking if 'id' exists
+        if (responseData.id) {
+            alert(`Login Successful! Welcome, ${responseData.firstName} ${responseData.lastName}`);
+            messageElement.style.color = "green";
+            messageElement.textContent = "Login successful! Redirecting...";
+
+            // Store customer info in localStorage (if needed)
+            localStorage.setItem("customer", JSON.stringify(responseData));
+
+            // Redirect to another page
+            window.location.href = "index.html";
+        } else {
+            throw new Error("Invalid credentials or response data.");
+        }
+    } catch (error) {
+        console.error("Login failed:", error);
+        alert(`Login failed: ${error.message}`);
+        messageElement.style.color = "red";
+        messageElement.textContent = error.message;
+    }
+});
+function openRegisterPage() {
+        window.location.href = 'signup.html';
+    }
+
+
+
+
+
+</script>
+
+     <!-- <script>
+        document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const messageElement = document.getElementById("message");
+
+    const requestData = { email, password };
+    console.log(requestData);
+    try {
+        console.log("try to fetch");
+        const response = await fetch("http://192.168.1.39:9191/api/v1/customer/login", {
+            
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestData)
+        });
+        console.log(" fetch failed");
+
+        if (!response.ok) {
+            console.log("error")
+            throw new Error(`HTTP Error! Status: ${response.status}`);
+        }
+
+        // 🔹 Try to parse as JSON, fallback to plain text if JSON parsing fails
+        let responseData;
+        const contentType = response.headers.get("content-type");
+
+        if (contentType && contentType.includes("application/json")) {
+            responseData = await response.json();
+        } else {
+            responseData = await response.text();
+        }
+
+        if (typeof responseData === "string" || responseData.includes("successful")) {
+            alert("Login Successful!");
+            messageElement.style.color = "green";
+            messageElement.textContent = "Login successful!";
+            window.location.href = 'index.html';
+        } else if (responseData.success) {
+            alert("Login Successful!");
+            messageElement.style.color = "green";
+            messageElement.textContent = "Login successful!";
+        } else {
+            throw new Error(responseData.message || "Invalid credentials");
+        }
+    } catch (error) {
+        alert(`Login failed: ${error.message}`);
+        messageElement.style.color = "red";
+        messageElement.textContent = error.message;
+    }
+});
+    </script>  -->
+
+<!-- second code -->
+ <!-- <script>
+document.getElementById('loginForm').addEventListener('submit', async function (event) {
+    event.preventDefault(); // Prevent the form from submitting the traditional way
+
+    // Get email and password from the form
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const requestData = { email, password };
+    // Send a POST request to the server
+    try {
+      
+        const response = await fetch("http://192.168.1.39:9191/api/v1/customer/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestData)
+        });
+        const data = await response.json();
+        Console.log(data);
+        if (data.success) {
+            alert("sign in successful");
+            // Redirect to the home page on successful login
+            window.location.href = `/index.html?email=${encodeURIComponent(data.email)}&email=${encodeURIComponent(data.email)}`;
+            
+        } else {
+            alert("login failed");
+            // Show error message if login fails
+            document.getElementById('errorMessage').style.display = 'block';
+        }
+    } catch (error) {
+        console.error('Error during login:', error);
+        alert("error occoured",error);
+        // document.getElementById('errorMessage').style.display = 'block';
+    }
+});
+</script> -->
+
+<!-- <script>src</script> -->
+ <!-- <source> -->
+  <script src="/assets/js/index.js"></script>
+</body>
+</html>

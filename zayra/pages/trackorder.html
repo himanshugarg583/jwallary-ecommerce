@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Add this in the <head> section -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <!-- <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .progress-container {
+            width: 80%;
+            background-color: #ddd;
+            border-radius: 25px;
+            margin: 20px auto;
+            height: 30px;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #4caf50;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: width 0.5s ease-in-out;
+        }
+    </style> -->
+</head>
+
+<!-- <body> -->
+    
+    <body class="bg-gray-100 font-sans p-8">
+        <label for="orderStatus">Select Order Status:</label>
+        <select id="orderStatus">
+            <option value="1">Order Placed</option>
+            <option value="2">Processing</option>
+            <option value="3">Shipped</option>
+            <option value="4">Out for Delivery</option>
+            <option value="5">Delivered</option>
+        </select>
+
+        <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center border-b pb-4">
+                <span class="material-symbols-outlined text-3xl">local_shipping</span>
+                <h1 class="text-2xl font-semibold ml-3">Track Your Order</h1>
+            </div>
+    
+            <!-- Order Tracking Status Bar -->
+            <div class="mt-6">
+                <div class="relative flex items-center justify-between">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center step" id="step1">
+                        <span class="material-symbols-outlined text-white">check</span>
+                    </div>
+                    <div class="h-1 w-full bg-gray-300 mx-2 step-line"></div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center step" id="step2">
+                        <span class="material-symbols-outlined text-white">check</span>
+                    </div>
+                    <div class="h-1 w-full bg-gray-300 mx-2 step-line"></div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center step" id="step3">
+                        <span class="material-symbols-outlined text-white">local_shipping</span>
+                    </div>
+                    <div class="h-1 w-full bg-gray-300 mx-2 step-line"></div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center step" id="step4">
+                        <span class="material-symbols-outlined">home</span>
+                    </div>
+                </div>
+    
+                <div class="flex justify-between mt-2 text-sm font-medium">
+                    <div>Order Placed</div>
+                    <div>Processed</div>
+                    <div>Shipped</div>
+                    <div>Deliverefd</div>
+                </div>
+            </div>
+    
+            <!-- Order Status Updates -->
+            <div class="mt-8 space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg hover:shadow-md transition-shadow duration-300">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-blue-500">inventory_2</span>
+                            <div>
+                                <h3 class="font-medium">Package in Transit</h3>
+                                <p class="text-sm text-gray-600">Your package is on its way to the delivery hub</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500">2 hours ago</p>
+                    </div>
+                </div>
+    
+                <div class="bg-gray-50 p-4 rounded-lg hover:shadow-md transition-shadow duration-300">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-green-500">check_circle</span>
+                            <div>
+                                <h3 class="font-medium">Package Processed</h3>
+                                <p class="text-sm text-gray-600">Your package has been processed and is ready for shipping</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500">6 hours ago</p>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Order Details Section -->
+            <div class="mt-8 bg-gray-50 p-4 rounded-lg">
+                <h2 class="font-semibold mb-4">Order Details</h2>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Order ID</span>
+                        <span class="font-medium">#FL123456789</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Order Date</span>
+                        <span class="font-medium">March 15, 2024</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Estimated Delivery</span>
+                        <span class="font-medium">March 18, 2024</span>
+                    </div>
+                    <hr class="my-4">
+                    <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors duration-300 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">support_agent</span>
+                        Need Help?
+                    </button>
+                </div>
+            </div>
+        </div>
+    
+        <script>
+            function updateProgress(status) {
+                const steps = ["step1", "step2", "step3", "step4"];
+                const colors = ["bg-blue-500", "bg-blue-500", "bg-blue-500", "bg-gray-300"];
+                
+                steps.forEach((step, index) => {
+                    let stepElement = document.getElementById(step);
+                    if (index < status) {
+                        stepElement.classList.add("bg-blue-500", "text-white");
+                    } else {
+                        stepElement.classList.add("bg-gray-300", "text-gray-700");
+                    }
+                });
+    
+                document.querySelectorAll(".step-line").forEach((line, index) => {
+                    if (index < status - 1) {
+                        line.classList.add("bg-blue-500");
+                    } else {
+                        line.classList.add("bg-gray-300");
+                    }
+                });
+            }
+    
+            // Simulating API Fetching Order Status
+            function fetchOrderStatus() {
+                setTimeout(() => {
+                    const statusFromAPI = 4; // Example: "Shipped"
+                    // statusFromAPI =document.getElementById("orderStatus").value;
+                    updateProgress(statusFromAPI);
+                }, 2000);
+            }
+    
+            fetchOrderStatus();
+        </script>
+    
+    
+</body>
+<!-- <body>
+    
+
+    <h2>Track Your Order</h2>
+    
+    <label for="orderStatus">Select Order Status:</label>
+    <select id="orderStatus" onchange="updateProgress()">
+        <option value="0">Order Placed</option>
+        <option value="25">Processing</option>
+        <option value="50">Shipped</option>
+        <option value="75">Out for Delivery</option>
+        <option value="100">Delivered</option>
+    </select>
+
+    <div class="progress-container">
+        <div id="progressBar" class="progress-bar">0%</div>
+    </div>
+
+    <script>
+        function updateProgress() {
+            const progressBar = document.getElementById("progressBar");
+            const orderStatus = document.getElementById("orderStatus").value;
+
+            progressBar.style.width = orderStatus + "%";
+            progressBar.innerText = orderStatus + "%";
+        }
+
+        // Simulate fetching order status from an API
+        function fetchOrderStatus() {
+            // Simulating API call with a timeout
+            setTimeout(() => {
+                const statusFromAPI = 50; // Assume API returns 50% (Shipped)
+                document.getElementById("orderStatus").value = statusFromAPI;
+                updateProgress();
+            }, 2000); // Fetch after 2 seconds
+        }
+
+        fetchOrderStatus(); // Call API function on page load
+    </script>
+
+</body> -->
+</html>

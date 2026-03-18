@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    
+    <style>
+        body{
+    margin: 0;
+    font-family: Poppins;
+}
+a{
+    color: unset;
+    text-decoration: none;
+}
+.container{
+    width: 900px;
+    margin: auto;
+    max-width: 90vw;
+    text-align: center;
+    padding-top: 10px;
+}
+.title{
+    font-size: xx-large;
+    padding: 20px 0;
+}
+.listProduct .item img{
+    width: 90%;
+    filter: drop-shadow(0 50px 20px #0009);
+}
+.listProduct{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.listProduct .item{
+    background-color: #EEEEE6;
+    padding: 20px;
+    border-radius: 20px;
+}
+.listProduct .item h2{
+    font-weight: 500;
+    font-size: large;
+}
+.listProduct .item .price{
+    letter-spacing: 7px;
+    font-size: small;
+}
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+
+        <div class="title">PRODUCT LIST</div>
+        
+        <input type="number" id="minPrice" placeholder="Min Price">
+<input type="number" id="maxPrice" placeholder="Max Price">
+<select id="category">
+  <option value="all">All</option>
+  <option value="men">Men</option>
+  <option value="women">Women</option>
+  <option value="kids">Kids</option>
+</select>
+<button onclick="filterProducts()">Filter</button>
+        
+        <div class="listProduct">
+
+            <!-- <a href="/products.json"></a> -->
+        </div>
+    </div>
+
+    
+
+    <script>
+        
+      
+        let products = null;
+        console.log("hello")
+       
+        fetch('/products.json')
+
+            .then(response => response.json())
+            .then(data => {
+                products = data;
+                // console.log("trying to fetch")
+                addDataToHTML();
+                  
+            })
+            
+       
+
+        function addDataToHTML(){
+    
+        let listProductHTML = document.querySelector('.listProduct');
+
+        // add new datas
+        if(products != null) // if has data
+        {
+            products.forEach(product => {
+                let newProduct = document.createElement('a');
+                newProduct.href = '/pages/ringdetail.html?id=' + product.id;
+                newProduct.classList.add('item');
+                
+    // Create Font Awesome icon element
+    let icon = document.createElement('i');
+    icon.classList.add('fa', 'fa-shopping-cart');
+
+    let icon2 = document.createElement('i');
+    icon2.classList.add('fa', 'fa-heart');
+
+    
+                
+                newProduct.innerHTML = 
+                `<img src="${product.image}" alt="">
+                <h2>${product.name}</h2>
+                <div class="price">₹${product.price}</div>
+                <div class="weight">${product.weight}G</div>
+                
+                `
+                
+               
+                ;
+                 // Append the icon to newProduct
+              newProduct.appendChild(icon);
+              newProduct.appendChild(icon2);
+
+                listProductHTML.appendChild(newProduct);
+
+            });
+        }
+    }
+
+    
+    
+    // filterProducts
+    function filterProducts() {
+    const minPrice = parseFloat(document.getElementById("minPrice").value) || 0;
+    const maxPrice = parseFloat(document.getElementById("maxPrice").value) || Infinity;
+    const selectedCategory = document.getElementById("category").value;
+
+    // console.log("i am here")
+    const filtered = products.filter(product => {
+      return product.price >= minPrice && product.price <= maxPrice &&
+             (selectedCategory === "all" || product.category === selectedCategory);
+    });
+
+    displayProducts(filtered);
+    // addDataToHTML(filtered);
+  }
+
+  function displayProducts(filteredProducts) {
+    let listProductHTML = document.querySelector('.listProduct');
+    // const productList = document.getElementById("productList");
+    listProductHTML.innerHTML = ""; // Clear previous results
+    console.log("i am filtering");
+    if (filteredProducts.length === 0) {
+        console.log("no product found");
+        listProductHTML.innerHTML = "<p>No products found</p>";
+      
+      return;
+
+    }
+
+    filteredProducts.forEach(product => {
+
+      const productItem = document.createElement("a");
+    //   productItem.textContent = `${product.name} - $${product.price}`;
+      productItem.href = '/pages/ringdetail.html?id=' + product.id;
+      productItem.classList.add('item');
+
+ // Create Font Awesome icon element
+ let icon = document.createElement('i');
+    icon.classList.add('fa', 'fa-shopping-cart');
+
+    let icon2 = document.createElement('i');
+    icon2.classList.add('fa', 'fa-heart');
+
+
+      productItem.innerHTML = 
+                `<img src="${product.image}" alt="">
+                <h2>${product.name}</h2>
+                <div class="price">₹${product.price}</div>
+                <div class="weight">${product.weight}G</div>
+                
+                `
+                
+               
+                ;
+
+// Append the icon to newProduct
+productItem.appendChild(icon);
+productItem.appendChild(icon2);
+
+      listProductHTML.appendChild(productItem);
+    });
+  }
+
+  // Display all products by default
+//   displayProducts(products);
+    
+// addDataToHTML(data);
+    </script>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></script> -->
+</body>
+</html>

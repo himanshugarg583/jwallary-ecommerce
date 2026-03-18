@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Store Page</title>
+        <link rel="stylesheet" href="/assets/css/store.css">
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </head>
+    <body style="background: url('store.jpg') no-repeat center center fixed; background-size: cover;">
+
+        <header>
+            <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner" role="listbox">
+                    <div class="carousel-item active">
+                        <a>PAN India Free Shipping!</a>
+                    </div>
+                    <div class="carousel-item">
+                        <a>Upto 60% off on Making Charges</a>
+                    </div>
+                    <div class="carousel-item">
+                        <a>Shop on Gold and Lab Diamond Gifts</a>
+                    </div>
+                    <div class="carousel-item">
+                        <a>GIVA Valentine's Sale is Live</a>
+                    </div>
+                    <div class="carousel-item">
+                        <a>Flat 50% Off on Making Charges</a>
+                    </div>
+                    <div class="carousel-item">
+                        <a>60% Off on CODE</a>
+                    </div>
+                </div>
+            </div>
+
+            <script
+                src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+                integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+                crossorigin="anonymous"></script>
+
+            <script
+                src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+                integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+                crossorigin="anonymous"></script>
+        </header>
+
+        <nav style="display: flex; align-items: center; justify-content: space-between; padding: 10px 50px; background-color: white; border-bottom: 2px solid #80cbc4;">
+            <div style="font-size: 28px; font-weight: bold; display: flex; align-items: center;">
+                <span>ZAYRA</span> <span style="color: #000000; font-size: 20px; margin-left: 5px;">◆</span>
+            </div>
+            <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 5px; padding: 5px;">
+                <input type="text" placeholder="Search..." style="border: none; outline: none; padding: 8px; width: 250px;">
+                <button type="submit" style="background: none; border: none; cursor: pointer; padding: 5px;">
+                    <i class="fas fa-search" style="font-size: 16px; color: black;"></i>
+                </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center; font-size: 14px;">
+                    <i class="fas fa-store" style="margin-right: 5px; font-size: 16px; color: black;"></i> STORES
+                </a>
+                <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center; font-size: 14px;">
+                    <i class="fas fa-user" style="margin-right: 5px; font-size: 16px; color: black;"></i> ACCOUNT
+                </a>
+                <!-- <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center; font-size: 14px;">
+                    <i class="fas fa-heart" style="margin-right: 5px; font-size: 16px; color: black;"></i> WISHLIST
+                </a> -->
+                <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center; font-size: 14px;">
+                    <i class="fas fa-shopping-cart" style="margin-right: 5px; font-size: 16px; color: black;"></i> CART
+                </a>
+            </div>
+        </nav> <br> 
+    
+
+        <div class="filter-sort-container">
+            <!-- Filter Section -->
+            <div class="filter-container">
+                <label class="filter-label">Filter By:</label>
+    
+                <!-- Category Filter -->
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Category ▼</button>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" class="filter-checkbox" value="necklaces"> Necklaces</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="pendants"> Pendants</label>
+                    </div>
+                </div>
+    
+                <!-- Collections Filter -->
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Collections ▼</button>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" class="filter-checkbox" value="bridal"> Bridal</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="everyday"> Everyday</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="office"> Office</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="party"> Party</label>
+                    </div>
+                </div>
+    
+                <!-- Material Filter -->
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Material ▼</button>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" class="filter-checkbox" value="gold"> Gold</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="silver"> Silver</label>
+                    </div>
+                </div>
+    
+                <!-- Price Filter -->
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Price ▼</button>
+                    <div class="dropdown-content">
+                        <input type="range" id="priceRange" min="0" max="5000" step="100">
+                        <p>Selected Price: <span id="priceValue">0</span></p>
+                        <label><input type="checkbox" class="filter-checkbox" value="0-500"> 0 - 500</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="500-1000"> 500 - 1000</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="1000-1500"> 1000 - 1500</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="1500-2000"> 1500 - 2000</label>
+                        <label><input type="checkbox" class="filter-checkbox" value="2000-3000"> 2000 - 3000</label>
+                        <!-- <label><input type="checkbox" class="filter-checkbox" value="3000-4000"> 3000 - 4000</label> -->
+                        <!-- <label><input type="checkbox" class="filter-checkbox" value="4000-5000"> 4000 - 5000</label> -->
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Sort Section -->
+            <div class="sort-container">
+                <label class="sort-label">Sort By:</label>
+                <div class="sort-dropdown">
+                    <button class="dropdown-btn">Recommendations ▼</button>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" class="sort-checkbox" value="low-to-high"> Price: Low to High</label>
+                        <label><input type="checkbox" class="sort-checkbox" value="high-to-low"> Price: High to Low</label>
+                    </div>
+                </div>
+            </div>
+        </div> <br> <br> <br> <br> <br> <br> <br> 
+
+        <!-- Here we starting the section for search bar -->
+
+        <div class="imagecontainer">
+            <h1>Find a GIVA Store</h1>
+            <input type="text" id="zipcode" placeholder="Enter ZIP Code"> <br>
+            <button class="checkButton">Check</button>
+            <p id="result"></p>
+        </div>
+
+
+
+
+<br> <br> <br> <br> <br> <br> <br> <br>
+        <!-- <h3>Necklace Set</h3> <br> <br> -->
+
+        
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Customer Service</h3><br>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Frequently Asked Questions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h6>Our Company</h6><br>
+                    <ul>
+                        <li><a href="#">World of Tiffany</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Website Policies</a></li>
+                        <li><a href="#">The Tiffany & Co. Global
+                                Servicing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Related Tiffany Sites</h3><br>
+                    <ul>
+                        <li><a href="#">Tiffany for the Press</a></li>
+                        <li><a href="#">The Tiffany & Co. Foundation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter">
+                    <h3>Latest from Tiffany</h3><br>
+                    <p>Be the first to know about exciting new designs, special
+                        events, store openings and much more.</p>
+                    <input type="email" id="email" placeholder="Email">
+                    <button onclick="subscribe()">Sign up</button>
+                    <div class="social-icons">
+                        <a href="#"><img
+                                src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png"
+                                alt="Instagram" width="26" margin="2px"></a>
+                        <a href="#"><img
+                                src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png"
+                                alt="Facebook" width="26" margin="2px"></a>
+                        <a href="#"><img
+                                src="https://cdn-icons-png.flaticon.com/512/1384/1384012.png"
+                                alt="Pinterest" width="26" margin="2px"></a>
+                        <a href="#"><img
+                                src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png"
+                                alt="Twitter" width="26" margin="2px"></a>
+                        <a href="#"><img
+                                src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+                                alt="YouTube" width="26" margin="2px"></a>
+
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="necklace.js"></script>
+
+    </body>
+</html>

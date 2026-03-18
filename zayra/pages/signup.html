@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .container { display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .signup-form { width: 350px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; text-align: left; }
+        input, select, button { width: 100%; padding: 10px; margin-top: 10px; }
+        .gender-options { display: flex; gap: 10px; align-items: center; }
+        .signup-image img { width: 200px; }
+
+
+
+        .strength-bar {
+            height: 8px;
+            width: 100%;
+            background: lightgray;
+            margin-top: 5px;
+            border-radius: 3px;
+        }
+        .strength-bar div {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+
+        
+    </style>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  
+</head>
+<body>
+   
+
+
+
+    <div class="min-h-screen flex items-center justify-center bg-white font-roboto">
+        <div class="w-full max-w-4xl flex flex-col md:flex-row items-center">
+         <div class="w-full md:w-1/2 p-8 signup-form">
+          <h1 class="text-2xl font-bold mb-4">
+           Create an Account
+          </h1>
+          <p class="mb-4">
+           With a Zayra account, you can save time during checkout, access your shopping bag from any device and view your order history.
+          </p>
+          <p class="mb-4">
+           <a class="text-red-600" href="#">
+            Have a Zayra account? <a href="login.html">Sign In</a> 
+            
+           </a>
+          </p>
+          <form id="signup-form">
+           <div class="mb-4">
+
+            <label class="block text-sm font-bold mb-2" for="firstName">
+             Enter First Name*
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="firstName" type="text" required/>
+           </div>
+           <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="lastName">
+             Enter Last Name*
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="lastName" type="text" required/>
+           </div>
+           <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="email">
+             Your Email Address*
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="email" type="email" required/>
+           </div>
+           <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="phone">
+             +91 Mobile Number*
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="phone" type="tel" />
+           </div>
+           <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="password">
+             Choose Password*
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="password" type="password" oninput="checkPasswordStrength()" required/>
+            <!-- <p>gender</p> -->
+            <!-- <input type="radio" > -->
+        
+        <div class="strength-bar"><div id="strengthIndicator"></div></div>
+        <small id="strengthText"></small><br><br>
+        
+
+            
+           </div>
+           <button type="button" id="togglePassword" style="position: absolute; left: 44%; top: 83%;  width: 50px;">🙈</button>
+           
+           <!-- <div class="flex" style="width: 100%; justify-content: center;">
+            <input type="checkbox" width="20%">
+            <p for="tick" style="font-size: 12px; width: 80%;" >
+                By proceeding, I agree to the
+                <a class="text-red-600" href="#">Terms of Service &amp; Privacy Policy</a>
+                .
+               </p>
+           </div> -->
+
+           <!-- <div class="mb-4">
+            <label class="block text-sm font-bold mb-2">
+             Gender (Optional)
+            </label>
+            <div class="flex items-center">
+            
+             <input class="mr-2" id="male" name="gender" type="radio" value="Male"/>
+             <label class="mr-4" for="male">Male</label>
+             <input class="mr-2" id="female" name="gender" type="radio" value="Female"/>
+             <label for="female">Female</label>
+            
+            </div>
+
+           </div> -->
+
+           <!-- <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="dob">
+             Date Of Birth
+            </label>
+            <input class="w-full px-3 py-2 border border-gray-300" id="dob" type="date"/>
+           </div> -->
+
+
+
+           <!-- <div class="mb-4">
+            <label class="block text-sm font-bold mb-2" for="relationshipStatus">
+             Relationship Status (Optional)
+            </label>
+            <select class="w-full px-3 py-2 border border-gray-300" id="relationshipStatus">
+             <option>
+              Single
+             </option>
+             <option>
+              Married
+             </option>
+             <option>
+              Divorced
+             </option>
+             <option>
+              Widowed
+             </option>
+            </select>
+           </div> -->
+           <div class="mb-4 flex" style=" width: 100%" >
+            <!-- mr-2 -->
+            <!-- <input class="" id="tick" type="checkbox" /> -->
+            
+            <p for="tick" style="font-size: 10px; width: 1450px;">
+             By proceeding, I agree to the
+             <a class="text-red-600" href="#">Terms of Service &amp; Privacy Policy</a>
+             .
+            </p>
+           </div>
+
+
+           <div class="mb-4">
+            <button class="w-full bg-black text-white py-2" type="submit">
+             Create an Account
+            </button>
+           </div>
+          </form>
+         </div>
+         <div class="w-full md:w-1/2 p-8 flex justify-center">
+          <img alt="A turquoise gift box with a white ribbon" height="300" src="https://storage.googleapis.com/a1aa/image/DTco8deS4ZQFkFLTMTrm8DDwMA6lgDeI2K2k8-Y7at0.jpg" width="300"/>
+         </div>
+        </div>
+       </div>
+
+    <script>
+        document.getElementById("signup-form").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            
+            try {
+                const firstName = document.getElementById("firstName").value.trim();
+                const lastName = document.getElementById("lastName").value.trim();
+                const email = document.getElementById("email").value.trim();
+                // const phone = document.getElementById("phone").value.trim();
+                const password = document.getElementById("password").value.trim();
+                // const gender = document.querySelector('input[name="gender"]:checked')?.value;
+                // const dob = document.getElementById("dob").value;
+                // const relationshipStatus = document.getElementById("relationshipStatus").value;
+                // || !gender || !dob || !relationshipStatus || !phone
+                if (!firstName || !lastName || !email  || !password ) {
+                    alert("All fields are required!");
+                    return;
+                }
+
+                // if (!document.getElementById("tick").checked) {
+                //     alert("You must agree to the Terms of Services & Privacy Policy.");
+                //     return;
+                // }
+
+                const response = await fetch("http://192.168.1.39:9191/api/v1/users/add", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    // , gender, dob, relationshipStatus
+                    body: JSON.stringify({ firstName, lastName, email, password }),
+                    // phone,
+                });
+
+                
+                if (!response.ok) {
+                    throw new Error("Server responded with an error.");
+                }
+
+                const result = await response.json();
+                alert(result.message);
+            
+            } catch (error) {
+                // console.error("Error:", error);
+                alert("Register successful",error);
+                window.location.href = 'index.html';
+            }
+        });
+
+
+
+// strength bar code
+function checkPasswordStrength() {
+            let password = document.getElementById("password").value;
+            let indicator = document.getElementById("strengthIndicator");
+            let strengthText = document.getElementById("strengthText");
+            let strength = 0;
+
+            if (password.length >= 6) strength++; 
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[!@#$%^&*]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+
+
+            
+            let colors = ["red", "orange", "green","yellow"];
+            let strengthLabels = ["Weak", "Medium","good", "Strong"];
+            indicator.style.width = (strength * 25) + "%";
+            indicator.style.backgroundColor = colors[strength - 1] || "red";
+            strengthText.innerText = strengthLabels[strength - 1] || "week";
+
+
+            return strength;
+        }
+
+
+
+    </script>
+    <script src="/assets/js/index.js"></script>
+</body>
+</html>

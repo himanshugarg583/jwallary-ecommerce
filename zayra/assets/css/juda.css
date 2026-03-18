@@ -1,0 +1,476 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-color: white;
+  }
+  
+  /* Header Navigation */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 2px solid #81d8d0;
+  }
+  /* Here we starting the filter section */
+.filter-sort-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* background-color: 1px solid white; */
+}
+
+.filter-container {
+  display: flex;
+  margin-left: 20px;
+  align-items: center;
+  gap: 20px;
+}
+
+.sort-container {
+  display: flex;
+  margin-right: 32px;
+  align-items: center;
+  gap: 10px;
+
+}
+.dropdown-content{
+  background-color: white;
+}
+
+.filter-label, .sort-label {
+  font-weight: bold;
+}
+
+.filter-dropdown, .sort-dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  /* background-color: 1px solid #81d8d0; */
+  /* color: #81d8d0; */
+  /* background-color: 1px solid #81d8d0; */
+  background-color: rgb(255, 255, 255);
+    border: 1px solid #ccc;
+    color: #000000;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  color: #81d8d0;
+  background-color: 1px solid #ffffff;
+  content-visibility: white;
+  border: 1px solid #81d8d0;;
+  padding: 10px;
+  min-width: 150px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.dropdown-content label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.filter-dropdown:hover .dropdown-content,
+.sort-dropdown:hover .dropdown-content {
+  display: block;
+}
+
+#priceRange {
+  width: 100%;
+}
+  
+  /* Search Icon and Bar */
+  .search-container {
+    position: relative;
+  }
+  h3 {
+    text-align: center;
+    /* justify-content: center; */
+      /* font: 54px; */
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+  }
+  .search-icon {
+    width: 20px;
+    cursor: pointer;
+  }
+  
+  .search-bar {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 200px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .account-icons {
+    font-size: 16px;
+  }
+  
+  /* Login/Register Section */
+  .container {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px;
+  }
+  
+  .sign-in,
+  .register {
+    width: 40%;
+    text-align: center;
+    /* border-right: 1px solid #81d8d0; */
+    padding-right: 65px;
+    /* height: 40px; */
+  }
+  .sign-in {
+    border-right: 1px solid #81d8d0;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid black;
+    border-radius: 5px;
+  }
+  
+  .auth-links {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+  }
+  
+  .auth-links a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+  }
+  
+  button {
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background-color: black;
+  }
+  
+  /* product section begins here */
+  
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    justify-items: center;
+    align-items: center;
+  }
+  
+  /* Product Container */
+  .product-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  /* Individual Product */
+  .product {
+    width: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+  }
+  
+  .image-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .image-container:hover img {
+    transform: scale(1.1);
+  }
+  
+  /* Overlay Effect */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .image-container:hover .overlay {
+    opacity: 1;
+  }
+  
+  /* Add to Cart Button */
+  .add-to-cart {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .add-to-cart img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .add-to-cart:hover {
+    background-color: #e68900;
+  }
+  
+  /* Product Details */
+  h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+  }
+  
+  .rating {
+    color: #ffb400;
+    font-size: 14px;
+  }
+  
+  .price {
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .old-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 5px;
+  }
+  
+  .discount {
+    color: #ff5722;
+    font-size: 12px;
+  }
+  
+  /* Offer Button */
+  .offer-btn {
+    background-color: #f4f4f4;
+    color: #333;
+    border: none;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 5px;
+  }
+  
+  /* Hover Effect */
+  .login-btn:hover,
+  .register-btn:hover {
+    background-color: #81d8d0;
+  }
+  
+  header {
+    justify-content: center;
+    align-items: center;
+    background-color: #81d8d0;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  .logo {
+    font-family: "Poppins", sans-serif;
+    font-size: 50px;
+    font-weight: 500;
+    color: black;
+    display: flex;
+    align-items: center;
+    margin-left : 80px;
+    
+  }
+  /* Recaptcha Box */
+  .recaptcha-box {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    padding: 10px;
+    margin-right: 20px;
+    border: 1px solid #d3d3d3;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    background-color: white;
+  }
+  
+  /* Checkbox */
+  #recaptcha-checkbox {
+    display: none;
+  }
+  
+  label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  /* Custom Checkbox */
+  .checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #808080;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+  }
+  
+  /* Checkbox Checked State */
+  #recaptcha-checkbox:checked + label .checkmark {
+    background-color: #4285f4;
+    border-color: #4285f4;
+  }
+  
+  #recaptcha-checkbox:checked + label .checkmark::after {
+    content: "✔";
+    position: absolute;
+    color: white;
+    font-size: 16px;
+    top: -3px;
+    left: 3px;
+  }
+  
+  /* Recaptcha Logo */
+  .recaptcha-logo {
+    width: 50px;
+    margin-left: auto;
+  }
+  
+  /* Privacy and Terms */
+  .privacy-terms {
+    font-size: 10px;
+    position: absolute;
+    margin-top: 35px;
+    margin-left: 30px;
+    color: gray;
+  }
+  
+  .privacy-terms a {
+    text-decoration: none;
+    color: gray;
+  }
+  
+  .privacy-terms a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    background-color: #f8f8f8;
+    padding: 30px 0;
+    border-top: 2px solid #d3d3d3;
+  }
+  
+  .footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px;
+  }
+  
+  h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  ul li {
+    margin: 5px 0;
+  }
+  
+  ul li a {
+    text-decoration: none;
+    color: black;
+    transition: color 0.3s;
+  }
+  
+  ul li a:hover {
+    color: #0099cc;
+  }
+  
+  .newsletter input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .newsletter button {
+    background-color: #81d8d0;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 4px;
+  }
+  
+  .newsletter button:hover {
+    background-color: #0077aa;
+  }
+  
+  .social-icons {
+    display: flex;
+    margin-left: 65px;
+    margin-top: 10px;
+  }
+  
+  .social-icons a {
+    margin-right: 10px;
+  }
+  
+  .social-icons img {
+    width: 24px;
+    height: 24px;
+  }
+  

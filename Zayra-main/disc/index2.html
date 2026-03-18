@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Label Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Include the jsPDF AutoTable plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.22/jspdf.plugin.autotable.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.3/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800 cursor-default">Bill</h1>
+        <table class="w-full">
+            <thead>
+                <tr class="text-left">
+                    <th class="py-4 px-4 font-semibold">Product</th>
+                    <th class="py-4 px-4 font-semibold">Product ID</th>
+                    <th class="py-4 px-4 font-semibold">Quantity</th>
+                    <th class="py-4 px-4 font-semibold">Unit Price</th>
+                    <th class="py-4 px-4 font-semibold">Total Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="group hover:bg-gray-50 transition-colors duration-200">
+                    <td class="py-4 px-4 product-name">
+                        <div class="flex items-center gap-4">
+                            <img src="https://placehold.co/40x40" alt="Premium Headphones"
+                                class="rounded-lg object-cover" />
+                            <span>Premium Headphones</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 product-id">PRD-001</td>
+                    <td class="py-4 px-4 quantity">2</td>
+                    <td class="py-4 px-4 unit-price">$199.99</td>
+                    <td class="py-4 px-4 total-price">$399.98</td>
+                </tr>
+                <tr class="group hover:bg-gray-50 transition-colors duration-200">
+                    <td class="py-4 px-4 product-name">
+                        <div class="flex items-center gap-4">
+                            <img src="https://placehold.co/40x40" alt="Wireless Mouse"
+                                class="rounded-lg object-cover" />
+                            <span>Wireless Mouse</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 product-id">PRD-002</td>
+                    <td class="py-4 px-4 quantity">1</td>
+                    <td class="py-4 px-4 unit-price">$49.99</td>
+                    <td class="py-4 px-4 total-price">$49.99</td>
+                </tr>
+                <tr class="group hover:bg-gray-50 transition-colors duration-200">
+                    <td class="py-4 px-4 product-name">
+                        <div class="flex items-center gap-4">
+                            <img src="https://placehold.co/40x40" alt="Mechanical Keyboard"
+                                class="rounded-lg object-cover" />
+                            <span>Mechanical Keyboard</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 product-id">PRD-003</td>
+                    <td class="py-4 px-4 quantity">1</td>
+                    <td class="py-4 px-4 unit-price">$149.99</td>
+                    <td class="py-4 px-4 total-price">$149.99</td>
+                </tr>
+                <tr class="border-t">
+                    <td class="py-4 px-4" colSpan="4">
+                        <p class="text-right font-medium">Subtotal</p>
+                    </td>
+                    <td class="py-4 px-4" id="subTotalAmount">$599.96</td>
+                </tr>
+                <tr>
+                    <td class="py-4 px-4" colSpan="4">
+                        <p class="text-right font-medium">VAT (10%)</p>
+                    </td>
+                    <td class="py-4 px-4" id="taxAmount">$60.00</td>
+                </tr>
+                <tr>
+                    <td class="py-4 px-4" colSpan="4">
+                        <p class="text-right font-medium">Shipping Rate</p>
+                    </td>
+                    <td class="py-4 px-4" id="shippingAmount">$15.00</td>
+                </tr>
+                <tr class="border-t">
+                    <td class="py-4 px-4" colSpan="4">
+                        <p class="text-right font-semibold text-lg">Grand Total</p>
+                    </td>
+                    <td class="py-4 px-4 font-semibold text-lg" id="grandTotalAmount">$674.96</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-6 text-center">
+        <button id="generatePdf"
+            class="px-6 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 focus:outline-none">Generate Shipping
+            Label</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.22/jspdf.plugin.autotable.min.js"></script>
+
+    <script>
+        document.getElementById("generatePdf").addEventListener('click', async function () {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFontSize(30);
+            doc.setFont("helvetica", "bolditalic");
+            doc.text("Zayra", 20, 20);
+
+            doc.setFont("helvetica");
+
+            // Generate Invoice Number and Date
+            const invoiceNumber = "INV-" + Math.floor(1000 + Math.random() * 9000); // Random 4-digit invoice number
+            const invoiceDate = new Date().toLocaleDateString(); // Get today's date
+
+            // Get the page width for right alignment
+            let pageWidth = doc.internal.pageSize.width;
+
+            // Set Invoice Number and Date at the Top Right Corner
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text(`Invoice No: ${invoiceNumber}`, pageWidth - 60, 20);  // Top-right position
+            doc.text(`Date: ${invoiceDate}`, pageWidth - 60, 30);  // Below invoice number
+
+            // Keep everything else at its original position
+            generatePDFContent(doc);
+
+            doc.save("Invoice.pdf");
+        });
+
+        function generatePDFContent(doc) {
+            let yPosition = 40; // Start after the invoice date
+
+            // **Order ID, GST Number, PAN Number Section**
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Order ID:", 20, yPosition);
+            doc.setFont("helvetica", "normal");
+            doc.text("ORD123456", 60, yPosition);
+
+            yPosition += 10;
+            doc.setFont("helvetica", "bold");
+            doc.text("GST Number:", 20, yPosition);
+            doc.setFont("helvetica", "normal");
+            doc.text("GSTIN: 07AABCU9603R1Z1", 60, yPosition);
+
+            yPosition += 10;
+            doc.setFont("helvetica", "bold");
+            doc.text("PAN Number:", 20, yPosition);
+            doc.setFont("helvetica", "normal");
+            doc.text("PAN: AABCU9603R", 60, yPosition);
+
+            // Move down to add Shipping & Billing Address
+            yPosition += 20;
+
+            // **Shipping & Billing Address**
+            const shippingAddress = "John Doe\n123 Main Street\nNew York, NY 10001\nUSA";
+            const billingAddress = "Jane Smith\n456 Elm Street\nSan Francisco, CA 94102\nUSA";
+
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Shipping Address:", 20, yPosition);
+            doc.setFont("helvetica", "normal");
+            doc.text(shippingAddress, 20, yPosition + 6);
+
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Billing Address:", 150, yPosition);
+            doc.setFont("helvetica", "normal");
+            doc.text(billingAddress, 150, yPosition + 6);
+
+            yPosition += 30; // Move down for table
+
+            // **Invoice Table Headers**
+            const tableHeaders = [
+                ['Product', 'Product ID', 'Quantity', 'Unit Price', 'Total Price']
+            ];
+
+            // Extract Data
+            const productNames = document.querySelectorAll(".product-name");
+            const productIDs = document.querySelectorAll(".product-id");
+            const quantities = document.querySelectorAll(".quantity");
+            const unitPrices = document.querySelectorAll(".unit-price");
+            const totalPrices = document.querySelectorAll(".total-price");
+
+            const tableBody = [];
+            for (let i = 0; i < productNames.length; i++) {
+                tableBody.push([
+                    productNames[i].textContent.trim(),
+                    productIDs[i].textContent.trim(),
+                    quantities[i].textContent.trim(),
+                    unitPrices[i].textContent.trim(),
+                    totalPrices[i].textContent.trim()
+                ]);
+            }
+
+            // **Generate Table with Padding and Row Height**
+            doc.autoTable({
+                head: tableHeaders,
+                body: tableBody,
+                startY: yPosition,
+                tableWidth: 'auto',
+                margin: { top: 30, left: 20, right: 20, bottom: 30 },
+                theme: 'grid',
+                styles: {
+                    cellPadding: 6,
+                    fontSize: 10,
+                    lineHeight: 1.5,
+                },
+                headStyles: {
+                    fillColor: [0, 102, 204],
+                    textColor: [255, 255, 255],
+                    fontSize: 12,
+                    fontStyle: "bold"
+                },
+                bodyStyles: {
+                    textColor: [0, 0, 0]
+                }
+            });
+
+            let finalY = doc.lastAutoTable.finalY + 10;
+
+            let rightAlignX = doc.internal.pageSize.width - 30;
+
+            if (finalY + 50 > doc.internal.pageSize.height) {
+                doc.addPage();
+                finalY = 20;
+            }
+
+            // **Summary Details**
+            doc.text(`Sub Total: ${document.getElementById("subTotalAmount").textContent}`, rightAlignX, finalY, { align: "right" });
+            doc.text(`VAT(%): ${document.getElementById("taxAmount").textContent}`, rightAlignX, finalY + 10, { align: "right" });
+            doc.text(`Shipping Amount: ${document.getElementById("shippingAmount").textContent}`, rightAlignX, finalY + 20, { align: "right" });
+            doc.text(`Grand Total: ${document.getElementById("grandTotalAmount").textContent}`, rightAlignX, finalY + 30, { align: "right" });
+
+            finalY += 50;
+
+            doc.setDrawColor(0);
+            doc.setLineWidth(0.5);
+            doc.line(20, finalY, doc.internal.pageSize.width - 20, finalY);
+
+            finalY += 15;
+
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "bold");
+            doc.text("Thank you for shopping with us", 20, finalY);
+
+            finalY += 10;
+
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "italic");
+            doc.text("Please pay within 15 days from date of invoice, overdue interest @14% will be charged on delayed payments.", 20, finalY, { maxWidth: 170 });
+
+            finalY += 10;
+
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "bold");
+            doc.text("For any enquiries, call us on +91 7073409366", 20, finalY);
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>
